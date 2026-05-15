@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Golo Certo – Palpites de Futebol em Angola</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black:   #080c09;
+    --deep:    #0d1510;
+    --card:    #111a13;
+    --border:  #1e2e20;
+    --green:   #1a7a34;
+    --glow:    #23a84a;
+    --gold:    #d4a217;
+    --gold2:   #f5d97a;
+    --text:    #e8f0e9;
+    --muted:   #7a9b7e;
+    --radius:  12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content:'';
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    opacity:.4;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background: var(--deep); }
+  ::-webkit-scrollbar-thumb { background: var(--green); border-radius:3px; }
+
+  /* ─── UTILITIES ─── */
+  .container { max-width:1180px; margin:0 auto; padding:0 20px; position:relative; }
+  .gold { color: var(--gold); }
+  .green { color: var(--glow); }
+  .badge {
+    display:inline-flex; align-items:center; gap:5px;
+    padding:3px 10px; border-radius:20px; font-size:11px; font-weight:600;
+    text-transform:uppercase; letter-spacing:.8px;
+  }
+  .badge-win  { background:rgba(35,168,74,.18); color: var(--glow); border:1px solid rgba(35,168,74,.3); }
+  .badge-vip  { background:rgba(212,162,23,.15); color: var(--gold); border:1px solid rgba(212,162,23,.35); }
+  .badge-live { background:rgba(220,50,50,.15); color:#f26c6c; border:1px solid rgba(220,50,50,.3); }
+  .badge-free { background:rgba(255,255,255,.07); color:var(--muted); border:1px solid var(--border); }
+
+  /* ─── NAV ─── */
+  nav {
+    position:sticky; top:0; z-index:100;
+    background: rgba(8,12,9,.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+  }
+  .nav-inner {
+    max-width:1180px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    height:62px;
+  }
+  .logo {
+    display:flex; align-items:center; gap:10px;
+    font-family:'Playfair Display', serif;
+    font-size:22px; font-weight:900;
+    text-decoration:none; color:var(--text);
+    white-space:nowrap;
+  }
+  .logo-icon {
+    width:36px; height:36px;
+    background: linear-gradient(135deg, var(--green), var(--glow));
+    border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:18px; flex-shrink:0;
+    box-shadow: 0 0 16px rgba(35,168,74,.35);
+  }
+  .logo span { color: var(--gold); }
+
+  .nav-links { display:flex; align-items:center; gap:4px; }
+  .nav-links a {
+    padding:7px 14px; border-radius:8px;
+    color:var(--muted); text-decoration:none; font-size:14px; font-weight:500;
+    transition: all .2s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color:var(--text); background:rgba(255,255,255,.06);
+  }
+  .nav-links a.active { color:var(--gold); }
+
+  .btn-vip-nav {
+    padding:8px 18px; border-radius:8px;
+    background: linear-gradient(135deg, var(--gold), #a07800);
+    color:#000; font-weight:700; font-size:13px;
+    text-decoration:none; border:none; cursor:pointer;
+    transition: opacity .2s, transform .15s;
+    white-space:nowrap;
+  }
+  .btn-vip-nav:hover { opacity:.88; transform:translateY(-1px); }
+
+  .hamburger {
+    display:none
+    
